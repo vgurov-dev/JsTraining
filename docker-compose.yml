@@ -1,0 +1,9 @@
+services:
+  node:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    # Контейнер просто «живёт» в фоне, а команды мы запускаем через exec (make run / test / shell)
+    command: sleep infinity
+    tty: true
