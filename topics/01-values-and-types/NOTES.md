@@ -59,6 +59,30 @@ const { text } = null;
 const { text = "" } = { text: null };   // text === null, дефолт не сработал
 ```
 
+### Дефолт в деструктуризации vs `??` vs `||`
+
+```js
+const { text = "x" } = body;               // только undefined
+const t = body.text === undefined ? "x" : body.text;   // точный эквивалент строки выше
+const t2 = body.text ?? "x";               // nullish coalescing: undefined и null
+const t3 = body.text || "x";               // любое falsy: undefined, null, "", 0, false, NaN
+```
+
+| `body.text` | `{ text = "x" }` | `?? "x"` | `\|\| "x"` |
+|---|---|---|---|
+| `undefined` | `"x"` | `"x"` | `"x"` |
+| `null` | `null` | `"x"` | `"x"` |
+| `""` | `""` | `""` | `"x"` |
+| `0` | `0` | `0` | `"x"` |
+
+SQL-аналогия: `??` ≈ `COALESCE(text, 'x')`. `||` опаснее — «съедает» честные `0` и `""`.
+
+### `undefined` и `null` в JSON
+
+- В JSON **нет** `undefined`. Если ключа `text` в JSON просто нет — при чтении `body.text` получится `undefined`.
+- `null` появляется только если его написали явно: `{"text": null}` — кто-то «проставил руками».
+- Обратная сторона: `JSON.stringify({ a: undefined })` → `"{}"` (свойство пропадает), а `JSON.stringify([undefined])` → `"[null]"`.
+
 ## Пример
 
 Разбор тела запроса из тестового задания. Возможные варианты и что получится в `text`:
