@@ -60,7 +60,7 @@ make test t=01                   # smoke-тест темы 01 должен пр�
 | 03 | [this, call, apply, bind](topics/03-this-and-call-apply-bind/) | откуда берётся `this`, стрелочные функции | 🟨 |
 | 04 | [Прототипы и классы](topics/04-prototypes-and-classes/) | цепочка прототипов, что `class` делает под капотом | ⬜ |
 | 05 | [Event loop](topics/05-event-loop/) | call stack, очереди microtasks и macrotasks, почему JS однопоточный | 🟨 |
-| 06 | [Promises и async/await](topics/06-promises-and-async-await/) | состояния промиса, цепочки, обработка ошибок | ⬜ |
+| 06 | [Promises и async/await](topics/06-promises-and-async-await/) | состояния промиса, цепочки, обработка ошибок | 🟨 |
 | 07 | [Модули](topics/07-modules/) | `ESM` против `CommonJS`, `import` / `export`, живые биндинги | 🟨 |
 | 08 | [Память и garbage collection](topics/08-memory-and-garbage-collection/) | stack и heap, достижимость, утечки памяти | ⬜ |
 | 09 | [DOM и события браузера](topics/09-dom-and-browser-events/) | дерево DOM, всплытие и перехват, делегирование | ⬜ |
